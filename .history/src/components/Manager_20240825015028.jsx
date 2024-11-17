@@ -1,0 +1,162 @@
+import React from 'react'
+import { useRef, useState, useEffect } from 'react'
+
+const Manager = () => {
+
+  const ref = useRef(null);
+  const passwordRef = useRef();
+  const [form, setForm] = useState({ site: "", username: "", password: "" })
+  const [passwordArray, setPasswordArray] = useState([])
+
+  useEffect(() => {
+
+    let passwords = localStorage.getItem("passwords")
+    if (passwords) {
+      setPasswordArray(JSON.parse(passwords))
+    }
+
+  }, [])
+
+
+  const showPassword = () => {
+    passwordRef.current.type = "text"
+    if (ref.current.src.includes("icons/eyecross.png")) {
+      ref.current.src = "icons/eye.png"
+      passwordRef.current.type = "password"
+    }
+    else {
+      ref.current.src = "icons/eyecross.png"
+      passwordRef.current.type = "text"
+    }
+
+  }
+
+  const savePassword = (params) => {
+    setPasswordArray([...passwordArray, form])
+    localStorage.setItem("passwords", JSON.stringify([...passwordArray, form]))
+    console.log(passwordArray)
+  }
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+
+  return (
+    <>
+
+      <div>
+        <div className="absolute inset-0 -z-10 h-full w-full bg-white [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#a3e4a1_100%)]"></div>
+      </div>
+
+
+      <div className="mycontainer mx-auto">
+
+        <h1 className='text-3xl font-bold text-center'>
+          <span className='text-green-700'>&lt;</span>
+          <span>Pass</span>
+          <span className='text-green-500'>OP/&gt;</span>
+        </h1>
+
+        <p className='text-green-900 text-center text-sm'>Your own Password Manager</p>
+
+        <div className="flex flex-col text-black p-4 gap-8 items-center">
+          <input value={form.site} name='site' onChange={handleChange} placeholder='Enter Website URL' className='rounded-full border border-green-500 w-full py-1 p-4' type="text" />
+          <div className="flex w-full justify-between gap-8">
+            <input value={form.username} name='username' onChange={handleChange} placeholder='Enter Username' className='rounded-full border border-green-500 w-full py-1 p-4' type="text" />
+
+            <div className="relative">
+              <input ref={passwordRef} value={form.password} name='password' onChange={handleChange} placeholder='Enter Password' className='rounded-full border border-green-500 w-full py-1 p-4' type="password" />
+              <span className='absolute right-[3px] top-[4px] cursor-pointer' onClick={showPassword}>
+                <img ref={ref} className='p-1' width={26} src="icons/eye.png" alt="eye" />
+              </span>
+            </div>
+          </div>
+
+          <button onClick={savePassword} className='flex justify-center items-center gap-2 bg-green-400 hover:bg-green-500 rounded-full px-8 py-2 w-fit border border-green-900'>
+
+            <lord-icon
+              src="https://cdn.lordicon.com/jgnvfzqg.json"
+              trigger="hover" >
+            </lord-icon>Add Password
+
+          </button>
+        </div>
+
+        <div className="passwords">
+          <h2 className='font-bold text-2xl py-2'>Your Passwords</h2>
+
+          {passwordArray.length === 0 && <div>No passwords to show</div>}
+
+          {passwordArray.length != 0 && <table className="table-auto w-full">
+            <thead className='bg-green-700 text-white'>
+              <tr>
+                <th className='py-2'>Site</th>
+                <th className='py-2'>Username</th>
+                <th className='py-2'>Password</th>
+              </tr>
+            </thead>
+            <tbody className='bg-green-100'>
+
+              {passwordArray.map((item, index) => {
+                return <tr key={index}>
+                  <td className='py-2 border border-white text-center'>
+                    <div className='flex items-center justify-center'>
+
+                      <a href={item.site} target="_blank">{item.site}</a>
+                      <div className="lordiconcopy size-7 cursor-pointer" o>
+                        <lord-icon
+                          style={{ "width": "25px", "height": "25px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                          src="https://cdn.lordicon.com/iykgtsbt.json"
+                          trigger="hover" >
+                        </lord-icon>
+                      </div>
+
+                    </div>
+                  </td>
+                  <td className='py-2 border border-white text-center'>
+                    <div className='flex items-center justify-center'>
+
+                      <span>{item.username}</span>
+                      <div className="lordiconcopy size-7 cursor-pointer">
+                        <lord-icon
+                          style={{ "width": "25px", "height": "25px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                          src="https://cdn.lordicon.com/iykgtsbt.json"
+                          trigger="hover" >
+                        </lord-icon>
+                      </div>
+
+                    </div>
+                  </td>
+
+                  <td className='py-2 border border-white text-center'>
+                    <div className='flex items-center justify-center'>
+
+                      <span>{item.password}</span>
+                      <div className="lordiconcopy size-7 cursor-pointer">
+                        <lord-icon
+                          style={{ "width": "25px", "height": "25px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                          src="https://cdn.lordicon.com/iykgtsbt.json"
+                          trigger="hover" >
+                        </lord-icon>
+                      </div>
+
+                    </div>
+                  </td>
+                  
+                </tr>
+              })}
+
+            </tbody>
+          </table>}
+
+        </div>
+
+
+      </div>
+
+    </>
+  )
+}
+
+export default Manager

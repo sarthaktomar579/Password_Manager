@@ -1,0 +1,46 @@
+import React from 'react'
+
+const Manager = () => {
+  return (
+    <>
+
+<div>
+  <div class="absolute inset-0 -z-10 h-full w-full bg-white [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#a3e4a1_100%)]"></div>
+</div>
+
+
+      <div className="mycontainer mx-auto">
+
+        <h1 className='text-3xl font-bold text-center'>
+          <span className='text-green-700'>&lt;</span>
+          <span>Pass</span>
+          <span className='text-green-500'>OP/&gt;</span>
+        </h1>
+
+        <p className='text-green-900 text-center text-sm'>Your own Password Manager</p>
+
+        <div className="flex flex-col text-black p-4 gap-8 items-center">
+          <input className='rounded-full border border-green-500 w-full py-1 p-4' type="text" />
+          <div className="flex w-full justify-between gap-8">
+            <input className='rounded-full border border-green-500 w-full py-1 p-4' type="text" />
+            <input className='rounded-full border border-green-500 w-full py-1 p-4' type="text" />
+          </div>
+
+          <button className='flex justify-center items-center gap-2 bg-green-400 hover:bg-green-500 rounded-full px-8 py-2 w-fit border border-gre'>
+
+            <lord-icon
+              src="https://cdn.lordicon.com/jgnvfzqg.json"
+              trigger="hover" >
+            </lord-icon>Add Password
+            
+          </button>
+        </div>
+
+
+      </div>
+
+    </>
+  )
+}
+
+export default Manager

@@ -1,0 +1,40 @@
+const express = require('express')
+const { MongoClient } = require('mongodb');
+const dotenv = require('dotenv')
+const 
+
+// or as an es module:
+// import { MongoClient } from 'mongodb'
+
+dotenv.config()
+
+// Connection URL
+
+const url = 'mongodb://localhost:27017';
+const client = new MongoClient(url);
+
+// Database Name
+const dbName = 'passop';
+const app = express()
+const port = 3000
+
+client.connect();
+
+//Get all the passwords
+app.get('/', async(req, res) => {
+  const db = client.db(dbName);
+  const collection = db.collection('documents');
+  const findResult = await collection.find({}).toArray();
+  res.json(findResult)
+})
+
+app.post('/', async(req, res) => {
+  const db = client.db(dbName);
+  const collection = db.collection('documents');
+  const findResult = await collection.find({}).toArray();
+  res.send(req.body)
+})
+
+app.listen(port, () => {
+  console.log(`Example app listening on http://localhost:${port}`)
+})
